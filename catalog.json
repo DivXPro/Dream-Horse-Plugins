@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "id": "incoming-call",
+      "version": "1.0.0",
+      "hostApi": 1,
+      "sha256": "8b045db9043e41a155594e5494b14aa20dad77de39c0352cc2b0758d2095dbb0",
+      "requires": {
+        "gsap": "3.15.1"
+      }
+    },
+    {
+      "id": "incoming-call-3d",
+      "version": "1.0.0",
+      "hostApi": 1,
+      "sha256": "dcf2d01d1b96a18dda2cf0a6aaa6be3826be84049a8aae6ad333bfc1795cb3bf",
+      "requires": {
+        "three": "0.185.1"
+      }
+    },
+    {
+      "id": "incoming-call-3d",
+      "version": "1.1.0",
+      "hostApi": 1,
+      "sha256": "428d7b4834f245a23ec5d6b75e6f5d73b712c6ba3c1c725a041d7819061f298c",
+      "requires": {
+        "three": "0.185.1"
+      },
+      "authoring": {
+        "schemaVersion": 1,
+        "name": "3D 来电",
+        "thumbnailUrl": "./samples/interaction-thumbnails/incoming-call-3d.webp",
+        "templates": [
+          "choice-with-follow-up"
+        ],
+        "paramsSchema": {
+          "type": "object",
+          "properties": {
+            "callerName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "avatarText": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4
+            }
+          },
+          "required": [
+            "callerName",
+            "avatarText"
+          ],
+          "additionalProperties": false
+        },
+        "uiSchema": {
+          "order": [
+            "/callerName",
+            "/avatarText"
+          ],
+          "fields": {
+            "/callerName": {
+              "label": "来电人",
+              "widget": "text"
+            },
+            "/avatarText": {
+              "label": "头像文字",
+              "widget": "text"
+            }
+          }
+        },
+        "defaultConfig": {
+          "callerName": "林遥",
+          "avatarText": "遥"
+        },
+        "choiceSlots": [
+          {
+            "id": "answer",
+            "label": "接听",
+            "followUp": "required"
+          },
+          {
+            "id": "decline",
+            "label": "拒接",
+            "followUp": "forbidden"
+          }
+        ],
+        "preview": {
+          "manifestUrl": "./samples/phone.json",
+          "startAt": {
+            "flowId": "call",
+            "nodeId": "incoming"
+          },
+          "media": {
+            "call-clip": "./samples/phone.webm",
+            "call-dialogue": "./samples/call-dialogue.mp3",
+            "reply-parking": "./samples/call-reply-parking.mp3",
+            "reply-wait": "./samples/call-reply-wait.mp3"
+          }
+        }
+      }
+    },
+    {
+      "id": "card-box",
+      "version": "1.0.0",
+      "hostApi": 1,
+      "sha256": "ecdde433025b4ce8e452f92346193d2ef07d24525545fb450468c3e267f5b2bd",
+      "requires": {
+        "three": "0.185.1"
+      },
+      "authoring": {
+        "schemaVersion": 1,
+        "name": "鎏金花匣",
+        "templates": [
+          "choice-with-follow-up"
+        ],
+        "paramsSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "pattern": "\\S"
+            },
+            "drawMode": {
+              "type": "string",
+              "enum": [
+                "固定牌",
+                "随机牌"
+              ]
+            },
+            "fixedCard": {
+              "type": "string",
+              "enum": [
+                "太阳",
+                "月亮",
+                "星星",
+                "高塔",
+                "命运之轮",
+                "世界"
+              ]
+            },
+            "sunName": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "sunImage": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "moonName": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "moonImage": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "starName": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "starImage": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "towerName": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "towerImage": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "wheelName": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "wheelImage": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "worldName": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "worldImage": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "uiSchema": {
+          "groups": [
+            {
+              "id": "draw",
+              "label": "卡匣设置"
+            },
+            {
+              "id": "sun",
+              "label": "太阳 · 第 1 张"
+            },
+            {
+              "id": "moon",
+              "label": "月亮 · 第 2 张"
+            },
+            {
+              "id": "star",
+              "label": "星星 · 第 3 张"
+            },
+            {
+              "id": "tower",
+              "label": "高塔 · 第 4 张"
+            },
+            {
+              "id": "wheel",
+              "label": "命运之轮 · 第 5 张"
+            },
+            {
+              "id": "world",
+              "label": "世界 · 第 6 张"
+            }
+          ],
+          "fields": {
+            "/title": {
+              "label": "卡匣名称",
+              "widget": "text",
+              "group": "draw"
+            },
+            "/drawMode": {
+              "label": "抽牌方式",
+              "widget": "select",
+              "group": "draw",
+              "help": "固定牌始终翻出指定牌面。随机牌每次从可用牌面中等概率抽取。"
+            },
+            "/fixedCard": {
+              "label": "固定牌面",
+              "widget": "select",
+              "group": "draw",
+              "help": "按默认牌名选择牌位。留空时使用第一张可用牌。",
+              "visibleWhen": {
+                "field": "/drawMode",
+                "equals": "固定牌"
+              }
+            },
+            "/sunName": {
+              "label": "名称",
+              "group": "sun"
+            },
+            "/sunImage": {
+              "label": "图片地址",
+              "group": "sun",
+              "help": "可填图片直链或站内路径，留空使用内置牌图。"
+            },
+            "/moonName": {
+              "label": "名称",
+              "group": "moon"
+            },
+            "/moonImage": {
+              "label": "图片地址",
+              "group": "moon"
+            },
+            "/starName": {
+              "label": "名称",
+              "group": "star"
+            },
+            "/starImage": {
+              "label": "图片地址",
+              "group": "star"
+            },
+            "/towerName": {
+              "label": "名称",
+              "group": "tower"
+            },
+            "/towerImage": {
+              "label": "图片地址",
+              "group": "tower"
+            },
+            "/wheelName": {
+              "label": "名称",
+              "group": "wheel"
+            },
+            "/wheelImage": {
+              "label": "图片地址",
+              "group": "wheel"
+            },
+            "/worldName": {
+              "label": "名称",
+              "group": "world"
+            },
+            "/worldImage": {
+              "label": "图片地址",
+              "group": "world"
+            }
+          }
+        },
+        "defaultConfig": {
+          "title": "鎏金花匣",
+          "drawMode": "随机牌",
+          "fixedCard": "太阳"
+        },
+        "choiceSlots": [
+          {
+            "id": "open",
+            "label": "打开卡匣",
+            "followUp": "required"
+          }
+        ],
+        "preview": {
+          "manifestUrl": "./samples/card-box.json",
+          "startAt": {
+            "flowId": "reading",
+            "nodeId": "draw"
+          },
+          "media": {
+            "reading-clip": "./samples/card-box.webm"
+          }
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "gsap",
+      "version": "3.15.1",
+      "sha256": "bb3233deb2106115406702fa0f62b9a70efa5c303a11ad8537fbccd817bebc4c"
+    },
+    {
+      "id": "three",
+      "version": "0.185.1",
+      "sha256": "57f2ce055bdaf3fe6209933cccd14c07cd89188db961b10477f96b5ad35ba863"
+    }
+  ]
+}
