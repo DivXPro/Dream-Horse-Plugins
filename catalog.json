@@ -323,6 +323,62 @@
           }
         }
       }
+    },
+    {
+      "id": "registry-demo",
+      "version": "1.0.0",
+      "hostApi": 1,
+      "sha256": "b817a451d83c9d26dfd2ccfd1e7ebe15d562a3002b94b1139bc7df734f255b34",
+      "authoring": {
+        "schemaVersion": 1,
+        "name": "Registry Demo",
+        "templates": [
+          "choice"
+        ],
+        "paramsSchema": {
+          "type": "object",
+          "properties": {
+            "buttonLabel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "buttonLabel"
+          ],
+          "additionalProperties": false
+        },
+        "uiSchema": {
+          "fields": {
+            "/buttonLabel": {
+              "label": "Button label",
+              "widget": "text"
+            }
+          }
+        },
+        "defaultConfig": {
+          "buttonLabel": "Confirm demo"
+        },
+        "choiceSlots": [
+          {
+            "id": "confirm",
+            "label": "Confirm",
+            "followUp": "forbidden"
+          }
+        ],
+        "preview": {
+          "manifestUrl": "./samples/demo.json",
+          "startAt": {
+            "flowId": "demo",
+            "nodeId": "start"
+          },
+          "media": {
+            "demo-clip": "./samples/demo.webm"
+          }
+        }
+      }
     }
   ],
   "runtimes": [
